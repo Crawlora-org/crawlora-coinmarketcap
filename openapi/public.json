@@ -1,0 +1,1491 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "coinmarketcap.CoinMarketCapResponseDoc": {
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "data": {
+          "type": "object"
+        },
+        "msg": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/coinmarketcap/altcoin-season": {
+      "get": {
+        "description": "Returns the latest CoinMarketCap Altcoin Season Index from the keyless /v1/altcoin-season-index/latest API.",
+        "operationId": "coinmarketcap-altcoin-season",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the CMC Altcoin Season index",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/altcoin-season/history": {
+      "get": {
+        "description": "Returns the historical CoinMarketCap Altcoin Season Index for a 7d, 30d or 90d window from the keyless /v1/altcoin-season-index/historical API.",
+        "operationId": "coinmarketcap-altcoin-season-history",
+        "parameters": [
+          {
+            "description": "History window (default 7d).",
+            "enum": [
+              "7d",
+              "30d",
+              "90d"
+            ],
+            "in": "query",
+            "name": "timeframe",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CMC Altcoin Season history",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/cryptocurrency/categories": {
+      "get": {
+        "description": "Returns the cryptocurrency categories with market statistics from the keyless /v1/cryptocurrency/categories API, optionally filtered to the categories of given assets.",
+        "operationId": "coinmarketcap-categories",
+        "parameters": [
+          {
+            "description": "1-based offset of the first item to return.",
+            "in": "query",
+            "minimum": 1,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "description": "Number of rows to return.",
+            "in": "query",
+            "maximum": 5000,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "One or more comma-separated CoinMarketCap ids, such as 1,1027.",
+            "in": "query",
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "description": "Alternatively comma-separated slugs, such as bitcoin,ethereum.",
+            "in": "query",
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "description": "Alternatively comma-separated symbols, such as BTC,ETH.",
+            "in": "query",
+            "name": "symbol",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List CoinMarketCap categories",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/cryptocurrency/category": {
+      "get": {
+        "description": "Returns one cryptocurrency category and its coins with quotes from the keyless /v1/cryptocurrency/category API; the category id comes from the categories route.",
+        "operationId": "coinmarketcap-category",
+        "parameters": [
+          {
+            "description": "Category id from coinmarketcap_categories.",
+            "in": "query",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "1-based offset of the first item to return.",
+            "in": "query",
+            "minimum": 1,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "description": "Number of coins to return (default 100).",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+            "in": "query",
+            "name": "convert",
+            "type": "string",
+            "x-example": "USD"
+          },
+          {
+            "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+            "in": "query",
+            "name": "convert_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get one CoinMarketCap category",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/cryptocurrency/info": {
+      "get": {
+        "description": "Returns static metadata (logo, description, urls, tags, platform, contract addresses) for cryptocurrencies by id, slug, symbol or contract address from the keyless /v2/cryptocurrency/info API.",
+        "operationId": "coinmarketcap-info",
+        "parameters": [
+          {
+            "description": "One or more comma-separated CoinMarketCap ids, such as 1,1027.",
+            "in": "query",
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "description": "Alternatively comma-separated slugs, such as bitcoin,ethereum.",
+            "in": "query",
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "description": "Alternatively comma-separated symbols, such as BTC,ETH.",
+            "in": "query",
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "description": "Alternatively a contract address.",
+            "in": "query",
+            "name": "address",
+            "type": "string"
+          },
+          {
+            "description": "Skip unknown assets instead of failing the whole request.",
+            "in": "query",
+            "name": "skip_invalid",
+            "type": "boolean"
+          },
+          {
+            "description": "Comma-separated supplemental fields: urls,logo,description,tags,platform,date_added,notice,status.",
+            "in": "query",
+            "name": "aux",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CoinMarketCap cryptocurrency metadata",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/cryptocurrency/listings": {
+      "get": {
+        "description": "Returns the paginated, sortable and filterable cryptocurrency listing from the keyless /v3/cryptocurrency/listings/latest API.",
+        "operationId": "coinmarketcap-listings",
+        "parameters": [
+          {
+            "description": "1-based offset of the first item to return.",
+            "in": "query",
+            "minimum": 1,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "description": "Number of rows to return (default 100).",
+            "in": "query",
+            "maximum": 5000,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Minimum USD price.",
+            "in": "query",
+            "name": "price_min",
+            "type": "number"
+          },
+          {
+            "description": "Maximum USD price.",
+            "in": "query",
+            "name": "price_max",
+            "type": "number"
+          },
+          {
+            "description": "Minimum market cap.",
+            "in": "query",
+            "name": "market_cap_min",
+            "type": "number"
+          },
+          {
+            "description": "Maximum market cap.",
+            "in": "query",
+            "name": "market_cap_max",
+            "type": "number"
+          },
+          {
+            "description": "Minimum 24h USD volume.",
+            "in": "query",
+            "name": "volume_24h_min",
+            "type": "number"
+          },
+          {
+            "description": "Maximum 24h USD volume.",
+            "in": "query",
+            "name": "volume_24h_max",
+            "type": "number"
+          },
+          {
+            "description": "Minimum circulating supply.",
+            "in": "query",
+            "name": "circulating_supply_min",
+            "type": "number"
+          },
+          {
+            "description": "Maximum circulating supply.",
+            "in": "query",
+            "name": "circulating_supply_max",
+            "type": "number"
+          },
+          {
+            "description": "Minimum 24h percent change.",
+            "in": "query",
+            "name": "percent_change_24h_min",
+            "type": "number"
+          },
+          {
+            "description": "Maximum 24h percent change.",
+            "in": "query",
+            "name": "percent_change_24h_max",
+            "type": "number"
+          },
+          {
+            "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+            "in": "query",
+            "name": "convert",
+            "type": "string",
+            "x-example": "USD"
+          },
+          {
+            "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+            "in": "query",
+            "name": "convert_id",
+            "type": "string"
+          },
+          {
+            "description": "Sort field (default market_cap).",
+            "enum": [
+              "name",
+              "symbol",
+              "date_added",
+              "market_cap",
+              "market_cap_strict",
+              "price",
+              "circulating_supply",
+              "total_supply",
+              "max_supply",
+              "num_market_pairs",
+              "volume_24h",
+              "percent_change_1h",
+              "percent_change_24h",
+              "percent_change_7d",
+              "market_cap_by_total_supply_strict",
+              "volume_7d",
+              "volume_30d"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Sort direction (default desc).",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "in": "query",
+            "name": "sort_dir",
+            "type": "string"
+          },
+          {
+            "description": "Asset type filter (default all).",
+            "enum": [
+              "all",
+              "coins",
+              "tokens"
+            ],
+            "in": "query",
+            "name": "cryptocurrency_type",
+            "type": "string"
+          },
+          {
+            "description": "Tag slug filter such as defi (default all).",
+            "in": "query",
+            "name": "tag",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated supplemental fields, such as num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,market_cap_by_total_supply,volume_24h_reported,volume_7d,volume_7d_reported,volume_30d,volume_30d_reported,is_market_cap_included_in_calc.",
+            "in": "query",
+            "name": "aux",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List CoinMarketCap cryptocurrencies",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/cryptocurrency/map": {
+      "get": {
+        "description": "Returns the CoinMarketCap cryptocurrency id map (id, name, symbol, slug, rank, activity dates) from the keyless /v1/cryptocurrency/map API.",
+        "operationId": "coinmarketcap-map",
+        "parameters": [
+          {
+            "description": "Comma-separated listing statuses: active (default), inactive, untracked.",
+            "in": "query",
+            "name": "listing_status",
+            "type": "string"
+          },
+          {
+            "description": "1-based offset of the first item to return.",
+            "in": "query",
+            "minimum": 1,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "description": "Number of rows to return.",
+            "in": "query",
+            "maximum": 5000,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Sort field (default id).",
+            "enum": [
+              "cmc_rank",
+              "id"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated symbols to resolve; other filters are ignored when set.",
+            "in": "query",
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated supplemental fields: platform,first_historical_data,last_historical_data,is_active,status.",
+            "in": "query",
+            "name": "aux",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the CoinMarketCap cryptocurrency id map",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/cryptocurrency/quotes": {
+      "get": {
+        "description": "Returns full latest market quotes for cryptocurrencies by id, slug or symbol from the keyless /v3/cryptocurrency/quotes/latest API.",
+        "operationId": "coinmarketcap-quotes",
+        "parameters": [
+          {
+            "description": "One or more comma-separated CoinMarketCap ids, such as 1,1027.",
+            "in": "query",
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "description": "Alternatively comma-separated slugs, such as bitcoin,ethereum.",
+            "in": "query",
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "description": "Alternatively comma-separated symbols, such as BTC,ETH.",
+            "in": "query",
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+            "in": "query",
+            "name": "convert",
+            "type": "string",
+            "x-example": "USD"
+          },
+          {
+            "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+            "in": "query",
+            "name": "convert_id",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated supplemental fields to include.",
+            "in": "query",
+            "name": "aux",
+            "type": "string"
+          },
+          {
+            "description": "Skip unknown assets instead of failing the whole request.",
+            "in": "query",
+            "name": "skip_invalid",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CoinMarketCap latest quotes",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/exchange/map": {
+      "get": {
+        "description": "Returns the CoinMarketCap exchange id map (id, name, slug, activity dates) from the keyless /v1/exchange/map API.",
+        "operationId": "coinmarketcap-exchange-map",
+        "parameters": [
+          {
+            "description": "Comma-separated listing statuses: active (default), inactive, untracked.",
+            "in": "query",
+            "name": "listing_status",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated exchange slugs to resolve.",
+            "in": "query",
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "description": "1-based offset of the first item to return.",
+            "in": "query",
+            "minimum": 1,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "description": "Number of rows to return.",
+            "in": "query",
+            "maximum": 5000,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Sort field (default id).",
+            "enum": [
+              "volume_24h",
+              "id"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated supplemental fields: first_historical_data,last_historical_data,is_active,status.",
+            "in": "query",
+            "name": "aux",
+            "type": "string"
+          },
+          {
+            "description": "Only exchanges that list this cryptocurrency id, such as 1.",
+            "in": "query",
+            "name": "crypto_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the CoinMarketCap exchange id map",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/fear-and-greed": {
+      "get": {
+        "description": "Returns the latest CoinMarketCap Crypto Fear and Greed index value from the keyless /v3/fear-and-greed/latest API.",
+        "operationId": "coinmarketcap-fear-greed",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the CMC Fear and Greed index",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/fear-and-greed/history": {
+      "get": {
+        "description": "Returns the paginated daily history of the CoinMarketCap Crypto Fear and Greed index from the keyless /v3/fear-and-greed/historical API.",
+        "operationId": "coinmarketcap-fear-greed-history",
+        "parameters": [
+          {
+            "description": "1-based offset of the first item to return.",
+            "in": "query",
+            "minimum": 1,
+            "name": "start",
+            "type": "integer"
+          },
+          {
+            "description": "Number of rows to return (default 50).",
+            "in": "query",
+            "maximum": 500,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CMC Fear and Greed history",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/global-metrics": {
+      "get": {
+        "description": "Returns total market capitalisation, volume, dominance and active-asset counts from the keyless /v1/global-metrics/quotes/latest API.",
+        "operationId": "coinmarketcap-global-metrics",
+        "parameters": [
+          {
+            "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+            "in": "query",
+            "name": "convert",
+            "type": "string",
+            "x-example": "USD"
+          },
+          {
+            "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+            "in": "query",
+            "name": "convert_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CoinMarketCap global market metrics",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/index/cmc100": {
+      "get": {
+        "description": "Returns the latest CoinMarketCap 100 Index value and constituents from the keyless /v3/index/cmc100-latest API.",
+        "operationId": "coinmarketcap-cmc100",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the latest CMC 100 index",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/index/cmc100/history": {
+      "get": {
+        "description": "Returns historical CoinMarketCap 100 Index values over a time range from the keyless /v3/index/cmc100-historical API.",
+        "operationId": "coinmarketcap-cmc100-history",
+        "parameters": [
+          {
+            "description": "Unix or ISO 8601 start timestamp.",
+            "in": "query",
+            "name": "time_start",
+            "type": "string"
+          },
+          {
+            "description": "Unix or ISO 8601 inclusive end timestamp.",
+            "in": "query",
+            "name": "time_end",
+            "type": "string"
+          },
+          {
+            "description": "Number of interval periods to return (default 5 when no time range).",
+            "in": "query",
+            "minimum": 1,
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "description": "Data interval.",
+            "enum": [
+              "5m",
+              "15m",
+              "daily"
+            ],
+            "in": "query",
+            "name": "interval",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CMC 100 index history",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/index/cmc20": {
+      "get": {
+        "description": "Returns the latest CoinMarketCap 20 Index value and constituents from the keyless /v3/index/cmc20-latest API.",
+        "operationId": "coinmarketcap-cmc20",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the latest CMC 20 index",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/index/cmc20/history": {
+      "get": {
+        "description": "Returns historical CoinMarketCap 20 Index values over a time range from the keyless /v3/index/cmc20-historical API.",
+        "operationId": "coinmarketcap-cmc20-history",
+        "parameters": [
+          {
+            "description": "Unix or ISO 8601 start timestamp.",
+            "in": "query",
+            "name": "time_start",
+            "type": "string"
+          },
+          {
+            "description": "Unix or ISO 8601 inclusive end timestamp.",
+            "in": "query",
+            "name": "time_end",
+            "type": "string"
+          },
+          {
+            "description": "Number of interval periods to return (default 5 when no time range).",
+            "in": "query",
+            "minimum": 1,
+            "name": "count",
+            "type": "integer"
+          },
+          {
+            "description": "Data interval.",
+            "enum": [
+              "5m",
+              "15m",
+              "daily"
+            ],
+            "in": "query",
+            "name": "interval",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CMC 20 index history",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/simple/price": {
+      "get": {
+        "description": "Returns the latest price for one or more cryptocurrencies by id, slug or symbol from the keyless /v2/simple/price API, with optional market cap, 24h volume, 24h change and last-updated fields.",
+        "operationId": "coinmarketcap-simple-price",
+        "parameters": [
+          {
+            "description": "One or more comma-separated CoinMarketCap ids, such as 1,1027.",
+            "in": "query",
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "description": "Alternatively comma-separated slugs, such as bitcoin,ethereum.",
+            "in": "query",
+            "name": "slug",
+            "type": "string"
+          },
+          {
+            "description": "Alternatively comma-separated symbols, such as BTC,ETH.",
+            "in": "query",
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+            "in": "query",
+            "name": "convert",
+            "type": "string",
+            "x-example": "USD"
+          },
+          {
+            "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+            "in": "query",
+            "name": "convert_id",
+            "type": "string"
+          },
+          {
+            "description": "Include market_cap in each quote.",
+            "in": "query",
+            "name": "include_market_cap",
+            "type": "boolean"
+          },
+          {
+            "description": "Include volume_24h in each quote.",
+            "in": "query",
+            "name": "include_24h_volume",
+            "type": "boolean"
+          },
+          {
+            "description": "Include percent_change_24h in each quote.",
+            "in": "query",
+            "name": "include_24h_change",
+            "type": "boolean"
+          },
+          {
+            "description": "Include last_updated in each quote.",
+            "in": "query",
+            "name": "include_last_updated",
+            "type": "boolean"
+          },
+          {
+            "description": "Shortcut that enables every include_* field.",
+            "in": "query",
+            "name": "include_all",
+            "type": "boolean"
+          },
+          {
+            "description": "Round values to this many decimal places (0-18).",
+            "in": "query",
+            "maximum": 18,
+            "minimum": 0,
+            "name": "precision",
+            "type": "integer"
+          },
+          {
+            "description": "Skip unknown assets instead of failing the whole request.",
+            "in": "query",
+            "name": "skip_invalid",
+            "type": "boolean"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get CoinMarketCap simple prices",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    },
+    "/coinmarketcap/tools/price-conversion": {
+      "get": {
+        "description": "Converts an amount between currencies at current or historical CoinMarketCap prices from the keyless /v2/tools/price-conversion API.",
+        "operationId": "coinmarketcap-price-conversion",
+        "parameters": [
+          {
+            "description": "Amount to convert, 0.00000001 to 1000000000000.",
+            "in": "query",
+            "name": "amount",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "description": "Source currency CoinMarketCap id.",
+            "in": "query",
+            "name": "id",
+            "type": "string"
+          },
+          {
+            "description": "Alternatively the source currency symbol.",
+            "in": "query",
+            "name": "symbol",
+            "type": "string"
+          },
+          {
+            "description": "Unix or ISO 8601 timestamp for historical pricing.",
+            "in": "query",
+            "name": "time",
+            "type": "string"
+          },
+          {
+            "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+            "in": "query",
+            "name": "convert",
+            "type": "string",
+            "x-example": "USD"
+          },
+          {
+            "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+            "in": "query",
+            "name": "convert_id",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/coinmarketcap.CoinMarketCapResponseDoc"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Convert an amount with CoinMarketCap prices",
+        "tags": [
+          "coinmarketcap"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "coinmarketcap"
+    }
+  ]
+}
