@@ -1,0 +1,44 @@
+{
+  "name": "crawlora/coinmarketcap",
+  "description": "PHP client for Crawlora's hosted CoinMarketCap API. Access cryptocurrency listings and quotes, asset categories, global metrics, and market indices.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "coinmarketcap",
+    "coinmarketcap-api",
+    "coinmarketcap-scraper",
+    "coinmarketcap-data",
+    "coinmarketcap-cryptocurrency-listings-quotes",
+    "coinmarketcap-asset-categories",
+    "coinmarketcap-global-metrics",
+    "coinmarketcap-market-indices"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Coinmarketcap\\": "php/src/Crawlora/Coinmarketcap/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Coinmarketcap\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=coinmarketcap-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-coinmarketcap",
+    "docs": "https://github.com/Crawlora-org/crawlora-coinmarketcap/blob/main/php/README.md"
+  }
+}

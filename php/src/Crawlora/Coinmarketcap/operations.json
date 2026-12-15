@@ -1,0 +1,1442 @@
+{
+  "platform": "coinmarketcap",
+  "operationCount": 18,
+  "operationIds": [
+    "coinmarketcap-altcoin-season",
+    "coinmarketcap-altcoin-season-history",
+    "coinmarketcap-categories",
+    "coinmarketcap-category",
+    "coinmarketcap-cmc100",
+    "coinmarketcap-cmc100-history",
+    "coinmarketcap-cmc20",
+    "coinmarketcap-cmc20-history",
+    "coinmarketcap-exchange-map",
+    "coinmarketcap-fear-greed",
+    "coinmarketcap-fear-greed-history",
+    "coinmarketcap-global-metrics",
+    "coinmarketcap-info",
+    "coinmarketcap-listings",
+    "coinmarketcap-map",
+    "coinmarketcap-price-conversion",
+    "coinmarketcap-quotes",
+    "coinmarketcap-simple-price"
+  ],
+  "methods": {
+    "altcoin_season": "coinmarketcap-altcoin-season",
+    "altcoin_season_history": "coinmarketcap-altcoin-season-history",
+    "categories": "coinmarketcap-categories",
+    "category": "coinmarketcap-category",
+    "info": "coinmarketcap-info",
+    "listings": "coinmarketcap-listings",
+    "map": "coinmarketcap-map",
+    "quotes": "coinmarketcap-quotes",
+    "exchange_map": "coinmarketcap-exchange-map",
+    "fear_greed": "coinmarketcap-fear-greed",
+    "fear_greed_history": "coinmarketcap-fear-greed-history",
+    "global_metrics": "coinmarketcap-global-metrics",
+    "cmc100": "coinmarketcap-cmc100",
+    "cmc100_history": "coinmarketcap-cmc100-history",
+    "cmc20": "coinmarketcap-cmc20",
+    "cmc20_history": "coinmarketcap-cmc20-history",
+    "simple_price": "coinmarketcap-simple-price",
+    "price_conversion": "coinmarketcap-price-conversion"
+  },
+  "operations": {
+    "coinmarketcap-altcoin-season": {
+      "id": "coinmarketcap-altcoin-season",
+      "method": "GET",
+      "path": "/coinmarketcap/altcoin-season",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-altcoin-season-history": {
+      "id": "coinmarketcap-altcoin-season-history",
+      "method": "GET",
+      "path": "/coinmarketcap/altcoin-season/history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "timeframe",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "7d",
+            "30d",
+            "90d"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "History window (default 7d).",
+          "enum": [
+            "7d",
+            "30d",
+            "90d"
+          ],
+          "in": "query",
+          "name": "timeframe",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-categories": {
+      "id": "coinmarketcap-categories",
+      "method": "GET",
+      "path": "/coinmarketcap/cryptocurrency/categories",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "1-based offset of the first item to return.",
+          "in": "query",
+          "minimum": 1,
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "description": "Number of rows to return.",
+          "in": "query",
+          "maximum": 5000,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "One or more comma-separated CoinMarketCap ids, such as 1,1027.",
+          "in": "query",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "description": "Alternatively comma-separated slugs, such as bitcoin,ethereum.",
+          "in": "query",
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "description": "Alternatively comma-separated symbols, such as BTC,ETH.",
+          "in": "query",
+          "name": "symbol",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-category": {
+      "id": "coinmarketcap-category",
+      "method": "GET",
+      "path": "/coinmarketcap/cryptocurrency/category",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "convert",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "convert_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Category id from coinmarketcap_categories.",
+          "in": "query",
+          "name": "id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "1-based offset of the first item to return.",
+          "in": "query",
+          "minimum": 1,
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "description": "Number of coins to return (default 100).",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+          "in": "query",
+          "name": "convert",
+          "type": "string",
+          "x-example": "USD"
+        },
+        {
+          "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+          "in": "query",
+          "name": "convert_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-info": {
+      "id": "coinmarketcap-info",
+      "method": "GET",
+      "path": "/coinmarketcap/cryptocurrency/info",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "address",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "skip_invalid",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "aux",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "One or more comma-separated CoinMarketCap ids, such as 1,1027.",
+          "in": "query",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "description": "Alternatively comma-separated slugs, such as bitcoin,ethereum.",
+          "in": "query",
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "description": "Alternatively comma-separated symbols, such as BTC,ETH.",
+          "in": "query",
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "description": "Alternatively a contract address.",
+          "in": "query",
+          "name": "address",
+          "type": "string"
+        },
+        {
+          "description": "Skip unknown assets instead of failing the whole request.",
+          "in": "query",
+          "name": "skip_invalid",
+          "type": "boolean"
+        },
+        {
+          "description": "Comma-separated supplemental fields: urls,logo,description,tags,platform,date_added,notice,status.",
+          "in": "query",
+          "name": "aux",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-listings": {
+      "id": "coinmarketcap-listings",
+      "method": "GET",
+      "path": "/coinmarketcap/cryptocurrency/listings",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "price_min",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "price_max",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "market_cap_min",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "market_cap_max",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "volume_24h_min",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "volume_24h_max",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "circulating_supply_min",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "circulating_supply_max",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "percent_change_24h_min",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "percent_change_24h_max",
+          "in": "query",
+          "type": "number"
+        },
+        {
+          "name": "convert",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "convert_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "name",
+            "symbol",
+            "date_added",
+            "market_cap",
+            "market_cap_strict",
+            "price",
+            "circulating_supply",
+            "total_supply",
+            "max_supply",
+            "num_market_pairs",
+            "volume_24h",
+            "percent_change_1h",
+            "percent_change_24h",
+            "percent_change_7d",
+            "market_cap_by_total_supply_strict",
+            "volume_7d",
+            "volume_30d"
+          ]
+        },
+        {
+          "name": "sort_dir",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ]
+        },
+        {
+          "name": "cryptocurrency_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "coins",
+            "tokens"
+          ]
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "aux",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "1-based offset of the first item to return.",
+          "in": "query",
+          "minimum": 1,
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "description": "Number of rows to return (default 100).",
+          "in": "query",
+          "maximum": 5000,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Minimum USD price.",
+          "in": "query",
+          "name": "price_min",
+          "type": "number"
+        },
+        {
+          "description": "Maximum USD price.",
+          "in": "query",
+          "name": "price_max",
+          "type": "number"
+        },
+        {
+          "description": "Minimum market cap.",
+          "in": "query",
+          "name": "market_cap_min",
+          "type": "number"
+        },
+        {
+          "description": "Maximum market cap.",
+          "in": "query",
+          "name": "market_cap_max",
+          "type": "number"
+        },
+        {
+          "description": "Minimum 24h USD volume.",
+          "in": "query",
+          "name": "volume_24h_min",
+          "type": "number"
+        },
+        {
+          "description": "Maximum 24h USD volume.",
+          "in": "query",
+          "name": "volume_24h_max",
+          "type": "number"
+        },
+        {
+          "description": "Minimum circulating supply.",
+          "in": "query",
+          "name": "circulating_supply_min",
+          "type": "number"
+        },
+        {
+          "description": "Maximum circulating supply.",
+          "in": "query",
+          "name": "circulating_supply_max",
+          "type": "number"
+        },
+        {
+          "description": "Minimum 24h percent change.",
+          "in": "query",
+          "name": "percent_change_24h_min",
+          "type": "number"
+        },
+        {
+          "description": "Maximum 24h percent change.",
+          "in": "query",
+          "name": "percent_change_24h_max",
+          "type": "number"
+        },
+        {
+          "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+          "in": "query",
+          "name": "convert",
+          "type": "string",
+          "x-example": "USD"
+        },
+        {
+          "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+          "in": "query",
+          "name": "convert_id",
+          "type": "string"
+        },
+        {
+          "description": "Sort field (default market_cap).",
+          "enum": [
+            "name",
+            "symbol",
+            "date_added",
+            "market_cap",
+            "market_cap_strict",
+            "price",
+            "circulating_supply",
+            "total_supply",
+            "max_supply",
+            "num_market_pairs",
+            "volume_24h",
+            "percent_change_1h",
+            "percent_change_24h",
+            "percent_change_7d",
+            "market_cap_by_total_supply_strict",
+            "volume_7d",
+            "volume_30d"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Sort direction (default desc).",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "in": "query",
+          "name": "sort_dir",
+          "type": "string"
+        },
+        {
+          "description": "Asset type filter (default all).",
+          "enum": [
+            "all",
+            "coins",
+            "tokens"
+          ],
+          "in": "query",
+          "name": "cryptocurrency_type",
+          "type": "string"
+        },
+        {
+          "description": "Tag slug filter such as defi (default all).",
+          "in": "query",
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated supplemental fields, such as num_market_pairs,cmc_rank,date_added,tags,platform,max_supply,circulating_supply,total_supply,market_cap_by_total_supply,volume_24h_reported,volume_7d,volume_7d_reported,volume_30d,volume_30d_reported,is_market_cap_included_in_calc.",
+          "in": "query",
+          "name": "aux",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-map": {
+      "id": "coinmarketcap-map",
+      "method": "GET",
+      "path": "/coinmarketcap/cryptocurrency/map",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "listing_status",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "cmc_rank",
+            "id"
+          ]
+        },
+        {
+          "name": "symbol",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "aux",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated listing statuses: active (default), inactive, untracked.",
+          "in": "query",
+          "name": "listing_status",
+          "type": "string"
+        },
+        {
+          "description": "1-based offset of the first item to return.",
+          "in": "query",
+          "minimum": 1,
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "description": "Number of rows to return.",
+          "in": "query",
+          "maximum": 5000,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Sort field (default id).",
+          "enum": [
+            "cmc_rank",
+            "id"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated symbols to resolve; other filters are ignored when set.",
+          "in": "query",
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated supplemental fields: platform,first_historical_data,last_historical_data,is_active,status.",
+          "in": "query",
+          "name": "aux",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-quotes": {
+      "id": "coinmarketcap-quotes",
+      "method": "GET",
+      "path": "/coinmarketcap/cryptocurrency/quotes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "convert",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "convert_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "aux",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "skip_invalid",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "One or more comma-separated CoinMarketCap ids, such as 1,1027.",
+          "in": "query",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "description": "Alternatively comma-separated slugs, such as bitcoin,ethereum.",
+          "in": "query",
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "description": "Alternatively comma-separated symbols, such as BTC,ETH.",
+          "in": "query",
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+          "in": "query",
+          "name": "convert",
+          "type": "string",
+          "x-example": "USD"
+        },
+        {
+          "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+          "in": "query",
+          "name": "convert_id",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated supplemental fields to include.",
+          "in": "query",
+          "name": "aux",
+          "type": "string"
+        },
+        {
+          "description": "Skip unknown assets instead of failing the whole request.",
+          "in": "query",
+          "name": "skip_invalid",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-exchange-map": {
+      "id": "coinmarketcap-exchange-map",
+      "method": "GET",
+      "path": "/coinmarketcap/exchange/map",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "listing_status",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "volume_24h",
+            "id"
+          ]
+        },
+        {
+          "name": "aux",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "crypto_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated listing statuses: active (default), inactive, untracked.",
+          "in": "query",
+          "name": "listing_status",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated exchange slugs to resolve.",
+          "in": "query",
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "description": "1-based offset of the first item to return.",
+          "in": "query",
+          "minimum": 1,
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "description": "Number of rows to return.",
+          "in": "query",
+          "maximum": 5000,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Sort field (default id).",
+          "enum": [
+            "volume_24h",
+            "id"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated supplemental fields: first_historical_data,last_historical_data,is_active,status.",
+          "in": "query",
+          "name": "aux",
+          "type": "string"
+        },
+        {
+          "description": "Only exchanges that list this cryptocurrency id, such as 1.",
+          "in": "query",
+          "name": "crypto_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-fear-greed": {
+      "id": "coinmarketcap-fear-greed",
+      "method": "GET",
+      "path": "/coinmarketcap/fear-and-greed",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-fear-greed-history": {
+      "id": "coinmarketcap-fear-greed-history",
+      "method": "GET",
+      "path": "/coinmarketcap/fear-and-greed/history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "start",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "1-based offset of the first item to return.",
+          "in": "query",
+          "minimum": 1,
+          "name": "start",
+          "type": "integer"
+        },
+        {
+          "description": "Number of rows to return (default 50).",
+          "in": "query",
+          "maximum": 500,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-global-metrics": {
+      "id": "coinmarketcap-global-metrics",
+      "method": "GET",
+      "path": "/coinmarketcap/global-metrics",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "convert",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "convert_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+          "in": "query",
+          "name": "convert",
+          "type": "string",
+          "x-example": "USD"
+        },
+        {
+          "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+          "in": "query",
+          "name": "convert_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-cmc100": {
+      "id": "coinmarketcap-cmc100",
+      "method": "GET",
+      "path": "/coinmarketcap/index/cmc100",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-cmc100-history": {
+      "id": "coinmarketcap-cmc100-history",
+      "method": "GET",
+      "path": "/coinmarketcap/index/cmc100/history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "time_start",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "time_end",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "interval",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "5m",
+            "15m",
+            "daily"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Unix or ISO 8601 start timestamp.",
+          "in": "query",
+          "name": "time_start",
+          "type": "string"
+        },
+        {
+          "description": "Unix or ISO 8601 inclusive end timestamp.",
+          "in": "query",
+          "name": "time_end",
+          "type": "string"
+        },
+        {
+          "description": "Number of interval periods to return (default 5 when no time range).",
+          "in": "query",
+          "minimum": 1,
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "description": "Data interval.",
+          "enum": [
+            "5m",
+            "15m",
+            "daily"
+          ],
+          "in": "query",
+          "name": "interval",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-cmc20": {
+      "id": "coinmarketcap-cmc20",
+      "method": "GET",
+      "path": "/coinmarketcap/index/cmc20",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-cmc20-history": {
+      "id": "coinmarketcap-cmc20-history",
+      "method": "GET",
+      "path": "/coinmarketcap/index/cmc20/history",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "time_start",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "time_end",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "count",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "interval",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "5m",
+            "15m",
+            "daily"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Unix or ISO 8601 start timestamp.",
+          "in": "query",
+          "name": "time_start",
+          "type": "string"
+        },
+        {
+          "description": "Unix or ISO 8601 inclusive end timestamp.",
+          "in": "query",
+          "name": "time_end",
+          "type": "string"
+        },
+        {
+          "description": "Number of interval periods to return (default 5 when no time range).",
+          "in": "query",
+          "minimum": 1,
+          "name": "count",
+          "type": "integer"
+        },
+        {
+          "description": "Data interval.",
+          "enum": [
+            "5m",
+            "15m",
+            "daily"
+          ],
+          "in": "query",
+          "name": "interval",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-simple-price": {
+      "id": "coinmarketcap-simple-price",
+      "method": "GET",
+      "path": "/coinmarketcap/simple/price",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "convert",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "convert_id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "include_market_cap",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "include_24h_volume",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "include_24h_change",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "include_last_updated",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "include_all",
+          "in": "query",
+          "type": "boolean"
+        },
+        {
+          "name": "precision",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "skip_invalid",
+          "in": "query",
+          "type": "boolean"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "One or more comma-separated CoinMarketCap ids, such as 1,1027.",
+          "in": "query",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "description": "Alternatively comma-separated slugs, such as bitcoin,ethereum.",
+          "in": "query",
+          "name": "slug",
+          "type": "string"
+        },
+        {
+          "description": "Alternatively comma-separated symbols, such as BTC,ETH.",
+          "in": "query",
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+          "in": "query",
+          "name": "convert",
+          "type": "string",
+          "x-example": "USD"
+        },
+        {
+          "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+          "in": "query",
+          "name": "convert_id",
+          "type": "string"
+        },
+        {
+          "description": "Include market_cap in each quote.",
+          "in": "query",
+          "name": "include_market_cap",
+          "type": "boolean"
+        },
+        {
+          "description": "Include volume_24h in each quote.",
+          "in": "query",
+          "name": "include_24h_volume",
+          "type": "boolean"
+        },
+        {
+          "description": "Include percent_change_24h in each quote.",
+          "in": "query",
+          "name": "include_24h_change",
+          "type": "boolean"
+        },
+        {
+          "description": "Include last_updated in each quote.",
+          "in": "query",
+          "name": "include_last_updated",
+          "type": "boolean"
+        },
+        {
+          "description": "Shortcut that enables every include_* field.",
+          "in": "query",
+          "name": "include_all",
+          "type": "boolean"
+        },
+        {
+          "description": "Round values to this many decimal places (0-18).",
+          "in": "query",
+          "maximum": 18,
+          "minimum": 0,
+          "name": "precision",
+          "type": "integer"
+        },
+        {
+          "description": "Skip unknown assets instead of failing the whole request.",
+          "in": "query",
+          "name": "skip_invalid",
+          "type": "boolean"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "coinmarketcap-price-conversion": {
+      "id": "coinmarketcap-price-conversion",
+      "method": "GET",
+      "path": "/coinmarketcap/tools/price-conversion",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "amount",
+          "in": "query",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "id",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "symbol",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "time",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "convert",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "convert_id",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Amount to convert, 0.00000001 to 1000000000000.",
+          "in": "query",
+          "name": "amount",
+          "required": true,
+          "type": "number"
+        },
+        {
+          "description": "Source currency CoinMarketCap id.",
+          "in": "query",
+          "name": "id",
+          "type": "string"
+        },
+        {
+          "description": "Alternatively the source currency symbol.",
+          "in": "query",
+          "name": "symbol",
+          "type": "string"
+        },
+        {
+          "description": "Unix or ISO 8601 timestamp for historical pricing.",
+          "in": "query",
+          "name": "time",
+          "type": "string"
+        },
+        {
+          "description": "Comma-separated fiat or crypto symbols to quote in (up to 120), such as USD,EUR.",
+          "in": "query",
+          "name": "convert",
+          "type": "string",
+          "x-example": "USD"
+        },
+        {
+          "description": "Same as convert but by CoinMarketCap currency id, such as 2781 for USD.",
+          "in": "query",
+          "name": "convert_id",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}
